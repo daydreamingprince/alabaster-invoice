@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Alabaster light studio palette */
+  --color-alabaster-canvas: #f5f2ec;
+  --color-alabaster-surface: #fbf9f6;
+  --color-alabaster-paper: #ffffff;
+  --color-alabaster-border: #e5dfd5;
+  --color-alabaster-border-strong: #d4cbc0;
+  --color-alabaster-ink: #1c1917;
+  --color-alabaster-muted: #6b655e;
+  --color-alabaster-accent: #1c1917;
+
+  /* Alabaster dark builder palette */
+  --color-studio-canvas: #141312;
+  --color-studio-surface: #1c1a18;
+  --color-studio-elevated: #25221f;
+  --color-studio-border: #322e2a;
+  --color-studio-ink: #f5f2ec;
+  --color-studio-muted: #a69e94;
+}
+
+:root {
+  --builder-canvas: var(--color-alabaster-canvas);
+  --builder-surface: var(--color-alabaster-surface);
+  --builder-elevated: var(--color-alabaster-paper);
+  --builder-border: var(--color-alabaster-border);
+  --builder-border-strong: var(--color-alabaster-border-strong);
+  --builder-ink: var(--color-alabaster-ink);
+  --builder-muted: var(--color-alabaster-muted);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --builder-canvas: var(--color-studio-canvas);
+  --builder-surface: var(--color-studio-surface);
+  --builder-elevated: var(--color-studio-elevated);
+  --builder-border: var(--color-studio-border);
+  --builder-border-strong: #45403a;
+  --builder-ink: var(--color-studio-ink);
+  --builder-muted: var(--color-studio-muted);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--builder-canvas);
+    color: var(--builder-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paper sheet elevation on the live preview studio canvas */
+.invoice-paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(28, 25, 23, 0.06),
+    0 14px 36px -10px rgba(28, 25, 23, 0.16),
+    0 4px 12px -2px rgba(28, 25, 23, 0.06);
+}
+
+[data-theme="dark"] .invoice-paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 18px 44px -10px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Print foundation: isolate the invoice paper sheet and remove builder chrome */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .invoice-print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .invoice-print-sheet table {
+    border-collapse: collapse;
+    page-break-inside: auto;
+  }
+
+  .invoice-print-sheet thead {
+    display: table-header-group;
+  }
+
+  .invoice-print-sheet tfoot {
+    display: table-footer-group;
+  }
+
+  .invoice-print-sheet tr,
+  .invoice-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

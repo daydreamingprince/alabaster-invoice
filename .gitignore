@@ -1,0 +1,15 @@
+# AI / Agent instructions and config
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.claude/
+.gemini/
+
+# Node & Vite
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+
